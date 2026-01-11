@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personería Municipal Fusagasugá</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .header h1 {
+      color: #1976d2;
+      font-size: 28px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    .btn-edit-mode {
+      padding: 10px 20px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .btn-edit-mode:hover {
+      background: #f57c00;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1976d2;
+      margin: 25px 0 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e3f2fd;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1976d2;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      background: #1976d2;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #1565c0;
+    }
+
+    .btn:disabled {
+      background: #9e9e9e;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert.success {
+      background: #c8e6c9;
+      color: #2e7d32;
+      border: 2px solid #81c784;
+    }
+
+    .alert.error {
+      background: #ffcdd2;
+      color: #c62828;
+      border: 2px solid #e57373;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+
+    .btn-secondary {
+      background: #757575;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #616161;
+    }
+
+    #otroFuncionarioContainer, #otroResponsableContainer {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .edit-mode-banner {
+      background: #ff9800;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .edit-mode-banner.show {
+      display: block;
+    }
+
+    /* 🆕 ESTILOS MEJORADOS PARA BÚSQUEDA */
+    .search-container {
+      background: linear-gradient(135deg, #fff3cd 0%, #ffe082 100%);
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 3px solid #ffc107;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+      display: none;
+    }
+
+    .search-container.show {
+      display: block;
+    }
+
+    .search-container h3 {
+      color: #f57c00;
+      margin-bottom: 15px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .search-input-wrapper input {
+      padding-right: 45px;
+      font-size: 16px;
+      border: 2px solid #ff9800;
+    }
+
+    .search-input-wrapper input:focus {
+      border-color: #f57c00;
+      box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff9800;
+      font-size: 20px;
+      pointer-events: none;
+    }
+
+    .search-results {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+
+    .search-result-item {
+      padding: 15px;
+      background: white;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .search-result-item:hover {
+      border-color: #1976d2;
+      background: #e3f2fd;
+      transform: translateX(5px);
+      box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+    }
+
+    .search-result-item strong {
+      color: #1976d2;
+      font-size: 16px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .search-result-item small {
+      color: #666;
+      font-size: 13px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 30px;
+      color: #999;
+      font-style: italic;
+    }
+
+    .cancel-edit-btn {
+      background: #f44336;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .cancel-edit-btn.show {
+      display: flex;
+    }
+
+    .cancel-edit-btn:hover {
+      background: #d32f2f;
+    }
+
+    /* 🆕 Badge para número de resultados */
+    .results-count {
+      display: inline-block;
+      background: #4caf50;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row, .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>📋 Personería Municipal de Fusagasugá</h1>
+        <p>Registro de Solicitudes Ciudadanas</p>
+      </div>
+      <button id="btnEditMode" class="btn-edit-mode">✏️ Modo Edición</button>
+    </div>
+
+    <!-- Formulario -->
+    <div class="form-container">
+      <div id="editBanner" class="edit-mode-banner">
+        🔍 MODO EDICIÓN ACTIVADO - Busque por nombre o cédula y seleccione el registro
+      </div>
+
+      <!-- 🆕 BÚSQUEDA MEJORADA -->
+      <div id="searchContainer" class="search-container">
+        <h3>
+          🔎 Buscar Registro para Editar
+          <span id="resultsCount" class="results-count" style="display: none;">0</span>
+        </h3>
+        <div class="search-input-wrapper">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Escriba el nombre completo o número de cédula..."
+            autocomplete="off"
+          >
+          <span class="search-icon">🔍</span>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div id="alert" class="alert"></div>
+
+      <!-- SECCIÓN DATOS DEL CIUDADANO -->
+      <div class="section-title">🧑 Datos del Ciudadano</div>
+      
+      <div class="form-group full-width">
+        <label for="nombreCompleto">Nombre Completo *</label>
+        <input type="text" id="nombreCompleto" placeholder="Ingrese el nombre completo">
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="numeroDocumento">No. de Cédula *</label>
+          <input type="text" id="numeroDocumento" placeholder="Ej: 1234567890">
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" placeholder="Ej: 3001234567">
+        </div>
+        <div class="form-group">
+          <label for="correo">Correo Electrónico *</label>
+          <input type="text" id="correo" placeholder="ejemplo@correo.com">
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="direccion">Dirección de Vivienda *</label>
+        <input type="text" id="direccion" placeholder="Calle, carrera, número, barrio">
+      </div>
+
+      <!-- SECCIÓN INFORMACIÓN ADICIONAL -->
+      <div class="section-title">📊 Información Adicional</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="zona">Zona *</label>
+          <select id="zona">
+            <option value="">Seleccione</option>
+            <option value="Urbana">Urbana</option>
+            <option value="Rural">Rural</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="genero">Género *</label>
+          <select id="genero">
+            <option value="">Seleccione</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="LGBTI+">LGBTI+</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edad">Edad *</label>
+          <input type="number" id="edad" placeholder="Ej: 25" min="0" max="120">
+        </div>
+        <div class="form-group">
+          <label for="regimenSalud">Régimen de Salud *</label>
+          <select id="regimenSalud">
+            <option value="">Seleccione</option>
+            <option value="Contributivo">Contributivo</option>
+            <option value="Subsidiado">Subsidiado</option>
+            <option value="No asegurado">No asegurado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tipoDiscapacidad">Tipo de Discapacidad *</label>
+          <select id="tipoDiscapacidad">
+            <option value="">Seleccione</option>
+            <option value="Física">Física</option>
+            <option value="Múltiple">Múltiple</option>
+            <option value="Ninguna">Ninguna</option>
+            <option value="Psicosocial">Psicosocial</option>
+            <option value="Sensorial">Sensorial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vca">Víctima del Conflicto Armado *</label>
+          <select id="vca">
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="condicionEspecial">Condición Especial *</label>
+        <select id="condicionEspecial">
+          <option value="">Seleccione</option>
+          <option value="Embarazo">Embarazo</option>
+          <option value="Niños en brazos">Niños en brazos</option>
+          <option value="Condición de salud">Condición de salud</option>
+          <option value="Sin priorizar">Sin priorizar</option>
+        </select>
+      </div>
+
+      <!-- SECCIÓN SOLICITUD -->
+      <div class="section-title">📝 Detalles de la Solicitud</div>
+
+      <div class="form-group">
+        <label for="tema">Tema *</label>
+        <select id="tema">
+          <option value="">Seleccione un tema</option>
+          <option value="Abandono al Adulto Mayor">Abandono al Adulto Mayor</option>
+          <option value="Abogados de oficio">Abogados de oficio</option>
+          <option value="Acción Popular">Acción Popular</option>
+          <option value="Acompañamiento y Vigilancia Institucional">Acompañamiento y Vigilancia Institucional</option>
+          <option value="Amenazas">Amenazas</option>
+          <option value="Arrendamientos">Arrendamientos</option>
+          <option value="Asistencia a audiencias">Asistencia a audiencias</option>
+          <option value="Ayudas humanitarias">Ayudas humanitarias</option>
+          <option value="Bienestar Animal">Bienestar Animal</option>
+          <option value="Certificaciones">Certificaciones</option>
+          <option value="Cita Personero">Cita Personero</option>
+          <option value="Contratación">Contratación</option>
+          <option value="Contravenciones urbanísticas">Contravenciones urbanísticas</option>
+          <option value="Convivencia Ciudadana">Convivencia Ciudadana</option>
+          <option value="Cursos pedagógicos">Cursos pedagógicos</option>
+          <option value="Defensoría del pueblo">Defensoría del pueblo</option>
+          <option value="Derecho de consumidor">Derecho de consumidor</option>
+          <option value="Derecho Disciplinario">Derecho Disciplinario</option>
+          <option value="Derecho Laboral">Derecho Laboral</option>
+          <option value="Desaparición de personas">Desaparición de personas</option>
+          <option value="Discapacidad">Discapacidad</option>
+          <option value="Diversidad étnica">Diversidad étnica</option>
+          <option value="Diversidad sexual">Diversidad sexual</option>
+          <option value="Educación">Educación</option>
+          <option value="Establecimientos Comerciales">Establecimientos Comerciales</option>
+          <option value="Estratificación">Estratificación</option>
+          <option value="Medio Ambiente">Medio Ambiente</option>
+          <option value="Migrantes">Migrantes</option>
+          <option value="Movilidad">Movilidad</option>
+          <option value="Niños, Niñas y Adolescentes">Niños, Niñas y Adolescentes</option>
+          <option value="Persecución Política">Persecución Política</option>
+          <option value="Población vulnerable">Población vulnerable</option>
+          <option value="Propiedad Horizontal">Propiedad Horizontal</option>
+          <option value="Quejas a la conducta oficial">Quejas a la conducta oficial</option>
+          <option value="Salud">Salud</option>
+          <option value="Seguridad">Seguridad</option>
+          <option value="Servicios públicos">Servicios públicos</option>
+          <option value="Sisben">Sisben</option>
+          <option value="Temas Carcelarios">Temas Carcelarios</option>
+          <option value="Valoración de apoyo">Valoración de apoyo</option>
+          <option value="Veedurías">Veedurías</option>
+          <option value="Víctimas del conflicto armado">Víctimas del conflicto armado</option>
+          <option value="Violencia de género">Violencia de género</option>
+          <option value="Familia">Familia</option>
+          <option value="Civil">Civil</option>
+          <option value="Pensión">Pensión</option>
+          <option value="Alimentos">Alimentos</option>
+          <option value="Apelación">Apelación</option>
+          <option value="Bomberos">Bomberos</option>
+          <option value="Bancos">Bancos</option>
+          <option value="Cédula">Cédula</option>
+        </select>
+      </div>
+
+      <!-- SECCIÓN FUNCIONARIO -->
+      <div class="section-title">👤 Datos del Funcionario</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="funcionario">Funcionario *</label>
+          <select id="funcionario">
+            <option value="">Seleccione</option>
+            <option value="Andrés Rincón">Andrés Rincón</option>
+            <option value="Carolina Forero">Carolina Forero</option>
+            <option value="Danny García">Danny García</option>
+            <option value="Diana Sánchez">Diana Sánchez</option>
+            <option value="Dayana Téllez">Dayana Téllez</option>
+            <option value="Edwin Ospina">Edwin Ospina</option>
+            <option value="Erika Luque">Erika Luque</option>
+            <option value="Hariana Rojas">Hariana Rojas</option>
+            <option value="Juliana Novoa">Juliana Novoa</option>
+            <option value="Laura Cometa">Laura Cometa</option>
+            <option value="Ligia Moreno">Ligia Moreno</option>
+            <option value="Lizet Torres">Lizet Torres</option>
+            <option value="Nubia Moreno">Nubia Moreno</option>
+            <option value="Paola Rodríguez">Paola Rodríguez</option>
+            <option value="Paula Orjuela">Paula Orjuela</option>
+            <option value="Paula Ramírez">Paula Ramírez</option>
+            <option value="Personera">Personera</option>
+            <option value="Resuelto en Filtro">Resuelto en Filtro</option>
+            <option value="Santiago Betancourt">Santiago Betancourt</option>
+            <option value="Valentina Duarte">Valentina Duarte</option>
+            <option value="OTRO">Otro</option>
+          </select>
+          <div id="otroFuncionarioContainer">
+            <input type="text" id="otroFuncionario" placeholder="Escriba el nombre del funcionario">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="responsableFiltro">Responsable del Filtro *</label>
+          <select id="responsableFiltro">
+            <option value="">Seleccione</option>
+            <option value="Jennifer Parrado">Jennifer Parrado</option>
+            <option value="OTRO">Otro</option>
+          </select>
+          <div id="otroResponsableContainer">
+            <input type="text" id="otroResponsable" placeholder="Escriba el nombre">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="yaAtendido">¿Ya fue Atendido? *</label>
+          <select id="yaAtendido">
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="observaciones">Observaciones (Opcional)</label>
+        <textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea>
+      </div>
+
+      <button id="btnEnviar" class="btn">
+        📤 Guardar Solicitud
+      </button>
+
+      <button id="btnCancelarEdicion" class="btn cancel-edit-btn">
+        ❌ Cancelar Edición
+      </button>
+
+      <button id="btnAbrir" class="btn btn-secondary">
+        📊 Abrir Archivo Excel
+      </button>
+    </div>
+
+    <div class="footer">
+      <p>Los datos serán registrados en el sistema de la Personería Municipal</p>
+      <p id="rutaArchivo" style="font-size: 12px; margin-top: 5px;"></p>
+    </div>
+  </div>
+
+  <script>
+    let modoEdicion = false;
+    let registroEditando = null;
+    let numeroDocumentoOriginal = null; // 🆕 Para actualizar en Google Sheets
+
+    const btnEnviar = document.getElementById('btnEnviar');
+    const btnAbrir = document.getElementById('btnAbrir');
+    const btnEditMode = document.getElementById('btnEditMode');
+    const btnCancelarEdicion = document.getElementById('btnCancelarEdicion');
+    const alert = document.getElementById('alert');
+    const editBanner = document.getElementById('editBanner');
+    const searchContainer = document.getElementById('searchContainer');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const resultsCount = document.getElementById('resultsCount');
+
+    // Selectores con "Otro"
+    const funcionarioSelect = document.getElementById('funcionario');
+    const otroFuncionarioContainer = document.getElementById('otroFuncionarioContainer');
+    const otroFuncionarioInput = document.getElementById('otroFuncionario');
+    
+    const responsableSelect = document.getElementById('responsableFiltro');
+    const otroResponsableContainer = document.getElementById('otroResponsableContainer');
+    const otroResponsableInput = document.getElementById('otroResponsable');
+
+    // Manejar "Otro" para Funcionario
+    funcionarioSelect.addEventListener('change', function() {
+      if (this.value === 'OTRO') {
+        otroFuncionarioContainer.style.display = 'block';
+      } else {
+        otroFuncionarioContainer.style.display = 'none';
+        otroFuncionarioInput.value = '';
+      }
+    });
+
+    // Manejar "Otro" para Responsable
+    responsableSelect.addEventListener('change', function() {
+      if (this.value === 'OTRO') {
+        otroResponsableContainer.style.display = 'block';
+      } else {
+        otroResponsableContainer.style.display = 'none';
+        otroResponsableInput.value = '';
+      }
+    });
+
+    // Mostrar ruta del archivo
+    window.electronAPI.obtenerRutaExcel().then(ruta => {
+      document.getElementById('rutaArchivo').textContent = `Archivo: ${ruta}`;
+    });
+
+    function showAlert(type, message) {
+      alert.className = `alert ${type} show`;
+      alert.textContent = message;
+      setTimeout(() => {
+        alert.classList.remove('show');
+      }, 4000);
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('nombreCompleto').value = '';
+      document.getElementById('numeroDocumento').value = '';
+      document.getElementById('telefono').value = '';
+      document.getElementById('correo').value = '';
+      document.getElementById('direccion').value = '';
+      document.getElementById('zona').value = '';
+      document.getElementById('genero').value = '';
+      document.getElementById('edad').value = '';
+      document.getElementById('regimenSalud').value = '';
+      document.getElementById('tipoDiscapacidad').value = '';
+      document.getElementById('vca').value = '';
+      document.getElementById('condicionEspecial').value = '';
+      document.getElementById('tema').value = '';
+      document.getElementById('funcionario').value = '';
+      document.getElementById('responsableFiltro').value = '';
+      document.getElementById('yaAtendido').value = '';
+      document.getElementById('observaciones').value = '';
+      otroFuncionarioInput.value = '';
+      otroResponsableInput.value = '';
+      otroFuncionarioContainer.style.display = 'none';
+      otroResponsableContainer.style.display = 'none';
+    }
+
+    // Modo Edición
+    btnEditMode.addEventListener('click', () => {
+      modoEdicion = !modoEdicion;
+      
+      if (modoEdicion) {
+        btnEditMode.textContent = '➕ Modo Normal';
+        btnEditMode.style.background = '#4caf50';
+        editBanner.classList.add('show');
+        searchContainer.classList.add('show');
+        limpiarFormulario();
+        searchInput.focus();
+      } else {
+        btnEditMode.textContent = '✏️ Modo Edición';
+        btnEditMode.style.background = '#ff9800';
+        editBanner.classList.remove('show');
+        searchContainer.classList.remove('show');
+        btnCancelarEdicion.classList.remove('show');
+        registroEditando = null;
+        numeroDocumentoOriginal = null;
+        limpiarFormulario();
+        searchResults.innerHTML = '';
+        searchInput.value = '';
+        resultsCount.style.display = 'none';
+      }
+    });
+
+    // 🆕 BÚSQUEDA MEJORADA (por nombre o cédula)
+    searchInput.addEventListener('input', async (e) => {
+      const term = e.target.value.trim();
+      
+      if (term.length < 2) {
+        searchResults.innerHTML = '';
+        resultsCount.style.display = 'none';
+        return;
+      }
+
+      // Usar la nueva función de búsqueda específica para editar
+      const resultados = await window.electronAPI.buscarRegistroParaEditar(term);
+      
+      if (resultados.length === 0) {
+        searchResults.innerHTML = '<div class="no-results">😕 No se encontraron registros que coincidan</div>';
+        resultsCount.style.display = 'none';
+        return;
+      }
+
+      // Mostrar contador de resultados
+      resultsCount.textContent = `${resultados.length} encontrado${resultados.length > 1 ? 's' : ''}`;
+      resultsCount.style.display = 'inline-block';
+
+      // Mostrar resultados
+      searchResults.innerHTML = resultados.map(reg => `
+        <div class="search-result-item" data-row="${reg.rowNumber}" data-doc="${reg.numeroDocumento}">
+          <strong>👤 ${reg.nombreCompleto}</strong>
+          <small>📄 Cédula: ${reg.numeroDocumento}</small>
+          <small>📞 Teléfono: ${reg.telefono} | ✉️ ${reg.correo}</small>
+          <small>📅 Fecha: ${reg.fecha} | Estado: ${reg.yaAtendido === 'Sí' ? '✅ Atendido' : '⏳ Pendiente'}</small>
+        </div>
+      `).join('');
+
+      // Click en resultado
+      document.querySelectorAll('.search-result-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const rowNumber = item.dataset.row;
+          const numeroDoc = item.dataset.doc;
+          cargarRegistro(rowNumber, numeroDoc);
+        });
+      });
+    });
+
+    // 🆕 CARGAR REGISTRO PARA EDITAR (con número de documento original)
+    async function cargarRegistro(rowNumber, numeroDoc) {
+      const registros = await window.electronAPI.obtenerRegistros();
+      const registro = registros.find(r => r.rowNumber == rowNumber);
+      
+      if (!registro) {
+        showAlert('error', '❌ No se pudo cargar el registro');
+        return;
+      }
+
+      registroEditando = { 
+        rowNumber: parseInt(rowNumber), 
+        fecha: registro.fecha 
+      };
+      numeroDocumentoOriginal = numeroDoc; // 🆕 Guardar cédula original
+
+      // Llenar formulario CON VALIDACIÓN para que no se borren datos vacíos
+      document.getElementById('nombreCompleto').value = registro.nombreCompleto || '';
+      document.getElementById('numeroDocumento').value = registro.numeroDocumento || '';
+      document.getElementById('telefono').value = registro.telefono || '';
+      document.getElementById('correo').value = registro.correo || '';
+      document.getElementById('direccion').value = registro.direccion || '';
+      document.getElementById('zona').value = registro.zona || '';
+      document.getElementById('genero').value = registro.genero || '';
+      document.getElementById('edad').value = registro.edad || '';
+      document.getElementById('regimenSalud').value = registro.regimenSalud || '';
+      document.getElementById('tipoDiscapacidad').value = registro.tipoDiscapacidad || '';
+      document.getElementById('vca').value = registro.vca || '';
+      document.getElementById('condicionEspecial').value = registro.condicionEspecial || '';
+      document.getElementById('tema').value = registro.tema || '';
+      document.getElementById('yaAtendido').value = registro.yaAtendido || '';
+      document.getElementById('observaciones').value = registro.observaciones || '';
+
+      // Funcionario (con validación)
+      const funcionarioValor = registro.funcionario || '';
+      if (funcionarioValor && funcionarioSelect.querySelector(`option[value="${funcionarioValor}"]`)) {
+        funcionarioSelect.value = funcionarioValor;
+        otroFuncionarioContainer.style.display = 'none';
+        otroFuncionarioInput.value = '';
+      } else if (funcionarioValor) {
+        funcionarioSelect.value = 'OTRO';
+        otroFuncionarioContainer.style.display = 'block';
+        otroFuncionarioInput.value = funcionarioValor;
+      }
+
+      // Responsable (con validación)
+      const responsableValor = registro.responsableFiltro || '';
+      if (responsableValor && responsableSelect.querySelector(`option[value="${responsableValor}"]`)) {
+        responsableSelect.value = responsableValor;
+        otroResponsableContainer.style.display = 'none';
+        otroResponsableInput.value = '';
+      } else if (responsableValor) {
+        responsableSelect.value = 'OTRO';
+        otroResponsableContainer.style.display = 'block';
+        otroResponsableInput.value = responsableValor;
+      }
+
+      btnCancelarEdicion.classList.add('show');
+      btnEnviar.textContent = '💾 Actualizar Registro';
+      searchContainer.classList.remove('show');
+      showAlert('success', `✏️ Editando: ${registro.nombreCompleto}`);
+      
+      // Scroll suave al inicio del formulario
+      setTimeout(() => {
+        document.querySelector('.section-title').scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }, 100);
+    }
+
+    // Cancelar edición
+    btnCancelarEdicion.addEventListener('click', () => {
+      registroEditando = null;
+      numeroDocumentoOriginal = null;
+      limpiarFormulario();
+      btnCancelarEdicion.classList.remove('show');
+      btnEnviar.textContent = '📤 Guardar Solicitud';
+      searchContainer.classList.add('show');
+      searchResults.innerHTML = '';
+      searchInput.value = '';
+      resultsCount.style.display = 'none';
+      showAlert('success', '✅ Edición cancelada');
+    });
+
+    // Enviar o actualizar
+    btnEnviar.addEventListener('click', async () => {
+      // Determinar valores finales
+      let funcionarioFinal = funcionarioSelect.value;
+      if (funcionarioFinal === 'OTRO') {
+        funcionarioFinal = otroFuncionarioInput.value.trim();
+      }
+
+      let responsableFinal = responsableSelect.value;
+      if (responsableFinal === 'OTRO') {
+        responsableFinal = otroResponsableInput.value.trim();
+      }
+
+      const formData = {
+        nombreCompleto: document.getElementById('nombreCompleto').value.trim(),
+        numeroDocumento: document.getElementById('numeroDocumento').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        direccion: document.getElementById('direccion').value.trim(),
+        zona: document.getElementById('zona').value,
+        genero: document.getElementById('genero').value,
+        edad: document.getElementById('edad').value.trim(),
+        regimenSalud: document.getElementById('regimenSalud').value,
+        tipoDiscapacidad: document.getElementById('tipoDiscapacidad').value,
+        vca: document.getElementById('vca').value,
+        condicionEspecial: document.getElementById('condicionEspecial').value,
+        tema: document.getElementById('tema').value,
+        funcionario: funcionarioFinal,
+        responsableFiltro: responsableFinal,
+        yaAtendido: document.getElementById('yaAtendido').value,
+        observaciones: document.getElementById('observaciones').value.trim()
+      };
+
+      // Validación (Observaciones es opcional)
+      if (!formData.nombreCompleto || !formData.numeroDocumento || !formData.telefono || 
+          !formData.correo || !formData.direccion || !formData.zona || !formData.genero ||
+          !formData.edad || !formData.regimenSalud || !formData.tipoDiscapacidad ||
+          !formData.vca || !formData.condicionEspecial || !formData.tema ||
+          !formData.funcionario || !formData.responsableFiltro || !formData.yaAtendido) {
+        showAlert('error', '❌ Por favor complete todos los campos obligatorios (*)');
+        return;
+      }
+
+      // Validar edad numérica
+      if (isNaN(formData.edad) || formData.edad < 0 || formData.edad > 120) {
+        showAlert('error', '❌ Ingrese una edad válida (0-120)');
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = registroEditando ? '⏳ Actualizando...' : '⏳ Guardando...';
+
+      try {
+        let result;
+
+        if (registroEditando) {
+          // 🆕 ACTUALIZAR REGISTRO EXISTENTE
+          result = await window.electronAPI.actualizarRegistro({
+            rowNumber: registroEditando.rowNumber,
+            data: {
+              ...formData,
+              fecha: registroEditando.fecha // Mantener fecha original
+            },
+            numeroDocumentoOriginal: numeroDocumentoOriginal // 🆕 Para actualizar en Google Sheets
+          });
+
+          if (result.success) {
+            showAlert('success', result.message);
+            limpiarFormulario();
+            registroEditando = null;
+            numeroDocumentoOriginal = null;
+            btnCancelarEdicion.classList.remove('show');
+            btnEnviar.textContent = '📤 Guardar Solicitud';
+            searchContainer.classList.add('show');
+            searchResults.innerHTML = '';
+            searchInput.value = '';
+            resultsCount.style.display = 'none';
+          } else {
+            showAlert('error', `❌ ${result.message}`);
+          }
+        } else {
+          // GUARDAR NUEVO REGISTRO
+          result = await window.electronAPI.guardarSolicitud(formData);
+          
+          if (result.success) {
+            showAlert('success', result.message);
+            limpiarFormulario();
+          } else {
+            showAlert('error', `❌ ${result.message}`);
+          }
+        }
+      } catch (error) {
+        showAlert('error', '❌ Error al procesar la solicitud');
+        console.error(error);
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = registroEditando ? '💾 Actualizar Registro' : '📤 Guardar Solicitud';
+      }
+    });
+
+    btnAbrir.addEventListener('click', async () => {
+      await window.electronAPI.abrirExcel();
+    });
+
+    // Enter en campos
+    document.querySelectorAll('input:not([type="number"]), select').forEach(element => {
+      element.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !modoEdicion) {
+          btnEnviar.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
